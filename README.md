@@ -71,7 +71,7 @@ Open your browser and navigate to `http://localhost:5173` to access the chat int
 
 -----
 
-## Testing Your Implementation
+## Testing Implementation
 
 You can test the agent's functionality with the following sample questions:
 
