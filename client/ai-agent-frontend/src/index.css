@@ -1,0 +1,19 @@
+/* Import all Tailwind layers (base, components, utilities) */
+@import "tailwindcss";
+
+/* Optional custom styles */
+body {
+  @apply bg-gray-50 text-gray-900 font-sans;
+}
+
+#root {
+  @apply min-h-screen flex flex-col items-center justify-start;
+}
+
+/* Example for animated messages container */
+.messages-container {
+  @apply w-full max-w-2xl mt-4 space-y-4;
+}
+.message {
+  @apply p-4 rounded-lg shadow-sm;
+}

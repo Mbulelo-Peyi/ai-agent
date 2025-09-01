@@ -1,0 +1,61 @@
+{
+  "name": "hiring-challenge-alpha",
+  "version": "1.0.0",
+  "description": "Multi-Source AI Agent Challenge",
+  "type": "module",
+  "main": "src/cli.js",
+  "scripts": {
+    "cli": "node server/cli.js",
+    "server": "node server/index.js",
+    "dev": "vite",
+    "concurrent": "concurrently \"npm run server\" \"npm run dev\"",
+    "start": "npm run cli",
+    "test": "jest --config jest.config.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Curling-AI/hiring-challenge-alpha.git"
+  },
+  "keywords": [
+    "AI",
+    "Agent",
+    "Llama",
+    "HuggingFace",
+    "SQLite",
+    "CLI"
+  ],
+  "author": "Mbulelo Phillip Peyi",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Curling-AI/hiring-challenge-alpha/issues"
+  },
+  "homepage": "https://github.com/Curling-AI/hiring-challenge-alpha#readme",
+  "dependencies": {
+    "@huggingface/inference": "^4.0.2",
+    "@tailwindcss/vite": "^4.1.12",
+    "concurrently": "^8.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "framer-motion": "^12.23.12",
+    "langchain": "^0.3.31",
+    "openai": "^5.16.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.27.1",
+    "@jest/globals": "^30.1.1",
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "babel-jest": "^30.1.1",
+    "jest": "^30.1.1",
+    "jest-environment-jsdom": "^30.1.1",
+    "supertest": "^7.1.4",
+    "tailwindcss": "^4.1.12"
+  }
+}

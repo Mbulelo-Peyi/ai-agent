@@ -2,83 +2,122 @@
 
 ## Challenge Overview
 
-Welcome to the Multi-Source AI Agent Challenge! In this project, you'll build an intelligent agent using Node.js and modern LLM frameworks that can answer questions by leveraging multiple data sources including SQLite databases, document files, and web content via bash commands.
+This project features an intelligent, multi-source AI agent built to answer questions by leveraging multiple data sources. The agent can query a local SQLite database, extract information from document files, and fetch external data from the web using bash commands. It offers both a command-line interface (CLI) and a web-based frontend for interaction.
 
-## Challenge Requirements
+## Key Features
 
-### Technology Stack
-- Node.js
-- [LangChain](https://js.langchain.com/docs/) - For LLM integration and chains
-- [LangGraph](https://js.langchain.com/docs/langgraph/) - For agent workflow orchestration
+  * **Intelligent Routing**: The agent analyzes user queries to determine the most relevant data source. It can route a question to the appropriate tool, whether it's a database, a document search, or a bash command.
+  * **Multiple Data Sources**:
+      * **SQLite Databases**: Queries `.db` files located in the `data/sqlite` directory. It can dynamically discover and use the schema of a specified database.
+      * **Document Context**: Searches for relevant information within `.txt` files in the `data/documents` directory.
+      * **External Data (Bash)**: Can propose and, with user approval, execute bash commands to gather external information, for example, using `curl` to fetch web content.
+  * **Conversational Interface**: The agent supports two interfaces for user interaction:
+      * **Command-Line Interface (CLI)**: A direct terminal-based chat where users can type questions and receive answers. This interface also manages the approval process for bash commands.
+      * **Web Frontend**: A modern, responsive chat application built with React, which communicates with the backend server via a REST API.
 
-### Core Features
-Your AI agent must be able to:
+-----
 
-1. **Answer questions using multiple data sources:**
-   - **SQLite databases**: The agent should query `.db` files placed in the `data/sqlite` folder
-   - **Document context**: The agent should extract information from `.txt` files in the `data/documents` folder
-   - **External data**: The agent should be able to run bash commands (with user approval) to gather additional data (e.g., using `curl` to fetch web content)
+## Getting Started
 
-2. **Implement a conversational interface** - either in the browser or terminal
+### Prerequisites
 
-3. **Provide intelligent routing** - decide which data source is most appropriate for each question and use the right tools accordingly
+  * Node.js (v18 or higher recommended)
+  * A Hugging Face API key
 
-### Minimum Viable Product
-Your solution must demonstrate:
+### 1\. Setup Instructions
 
-- A functional agent that can respond to user questions
-- Proper routing between different data sources
-- A clear execution flow with user approval for bash commands
-- Meaningful responses that integrate information from multiple sources when needed
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/Curling-AI/hiring-challenge-alpha.git
+    cd hiring-challenge-alpha
+    ```
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+3.  **Configure environment variables**:
+      * Create a `.env` file in the project root by copying the `.env.example` file.
+      * Add your Hugging Face API key to the `HF_API_KEY` variable.
+      * The `MODEL`, `AGENT_MAX_TOKENS`, and `AGENT_TEMPERATURE` variables can be customized in the `config.js` file or overridden in `.env`.
+4.  **Add data files**:
+      * Place your SQLite `.db` files in the `data/sqlite` directory. A `music.db` and `test.db` are expected to be present for testing.
+      * Place your `.txt` documents in the `data/documents` directory. `economy_books.txt` is an example.
 
-## Submission Guidelines
+### 2\. Running the Agent
 
-1. Fork this repository
-2. Implement your solution
-3. Submit a pull request with your implementation
-4. Include detailed instructions on how to run and test your solution
-5. Your code must be 100% functional
+You can run the agent using one of two methods:
 
-## Evaluation Criteria
+#### CLI (Command-Line Interface)
 
-Your submission will be evaluated based on:
+For a quick, terminal-based interaction:
 
-- **Functionality**: Does it work as expected? Can it correctly use all three data sources?
-- **Code Quality**: Is the code well-organized, commented, and following best practices?
-- **Error Handling**: How does the agent handle edge cases and errors?
-- **User Experience**: Is the conversation with the agent natural and helpful?
-- **Documentation**: Is the setup and usage well documented?
+```bash
+npm run cli
+```
 
-## Setup Instructions
+This will start the agent in your terminal, where you can type your questions directly.
 
-Include detailed instructions on how to set up and run your solution. For example:
+#### Web Frontend
 
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Configure environment variables (copy `.env.example` to `.env` and fill in required values)
-4. Add sample databases to the `sqlite` folder
-5. Add sample documents to the `documents` folder
-6. Start the agent: `npm start`
+To use the web-based chat interface, you must run both the backend server and the frontend application concurrently. The `concurrently` package is configured in `package.json` to handle this.
+
+```bash
+npm run concurrent
+```
+
+This script runs the Express server on port 5000 and the Vite development server for the React frontend.
+
+Open your browser and navigate to `http://localhost:5173` to access the chat interface.
+
+-----
 
 ## Testing Your Implementation
 
-Your README should include instructions on how to test the agent functionality, such as:
+You can test the agent's functionality with the following sample questions:
 
-1. Sample questions that query SQLite databases
-2. Sample questions that require document context
-3. Sample questions that would trigger bash commands (and how to approve them)
-4. Examples of questions that combine multiple data sources
+1.  **SQLite Query**: Ask a question that requires database access.
 
-## Resources
+      * `What are the tables in the music.db database?`
+      * `From the music.db database, show me all the artists.`
+      * `Tell me the names of all the songs in the music.db database.`
 
-- [LangChain JS Documentation](https://js.langchain.com/docs/)
-- [LangGraph Documentation](https://js.langchain.com/docs/langgraph/)
-- [SQLite in Node.js Guide](https://www.sqlitetutorial.net/sqlite-nodejs/)
+2.  **Document Context**: Ask a question that requires reading a document.
+
+      * `Tell me about the economy books mentioned in the documents.`
+
+3.  **Bash Commands**: Ask a question that triggers a bash command.
+
+      * `Fetch the current time from the web.`
+      * `Use curl to get the contents of the Google homepage.`
+      * `What's the weather like in New York?`
+        When a bash command is proposed, the CLI will prompt you to type `yes` or `no` for approval before execution.
+
+4.  **Combined Queries**: The agent is designed to handle multi-step questions. For example:
+
+      * `Who wrote 'The Wealth of Nations' from the economy documents, and what's the population of their home country from the database?`
+
+## Project Structure
+
+The project is organized into logical directories to separate concerns.
+
+  * `server/`: Contains the backend logic.
+      * `agent.js`: The central hub for agent logic and routing.
+      * `cli.js`: The command-line interface entry point.
+      * `index.js`: The Express server and API endpoints.
+      * `config.js`: Centralized configuration management.
+      * `tools/`: Directory for individual agent capabilities.
+          * `sqlite.js`: Functions for SQLite database interactions.
+          * `docs.js`: Functions for searching documents.
+          * `bash.js`: Logic for executing bash commands with user approval.
+  * `client/`: Contains the React frontend code.
+      * `App.jsx`: The main component for the chat interface.
+      * `main.jsx`: The entry point for the React application.
+  * `data/`: Contains the data files used by the agent.
+      * `sqlite/`: For `.db` files.
+      * `documents/`: For `.txt` files.
+
+-----
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-Good luck with your implementation! We're excited to see your creative solutions to this challenge.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
