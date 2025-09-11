@@ -8,7 +8,7 @@
     "cli": "node server/cli.js",
     "server": "node server/index.js",
     "dev": "vite",
-    "concurrent": "concurrently \"npm run server\" \"npm run dev\"",
+    "concurrent": "concurrently \"npm run server\" \"cd client/ai-agent-frontend && npm run dev\"",
     "start": "npm run cli",
     "test": "jest --config jest.config.cjs"
   },
